@@ -1,0 +1,79 @@
+cabal-version:      3.0
+name:               autotouch
+version:            0.1.0
+synopsis:           Official Haskell SDK for the Autotouch AI REST API
+description:
+  Autotouch is the AI-first sales engagement platform for growing sales teams.
+  AI agents research accounts, find verified emails and mobiles, build sequences
+  and queue parallel-dialer calls. Reps approve every email and message before
+  it goes out, and have the conversations.
+  .
+  This package provides an idiomatic Haskell client for the Autotouch REST API
+  (@https://app.autotouch.ai/api@), including authentication checks, lead and
+  company CRUD, scalar-only lead updates, contact channels, search queries,
+  canonical bulk deletes, structured API errors, and an injectable HTTP
+  transport for offline testing.
+
+homepage:           https://www.autotouch.ai
+bug-reports:        https://github.com/Autotouch-AI/autotouch-haskell/issues
+license:            MIT
+license-file:       LICENSE
+author:             Autotouch AI
+maintainer:         Autotouch AI <nic@autotouch.ai>
+copyright:          2026 Autotouch AI
+category:           Web, Network, API
+build-type:         Simple
+extra-doc-files:
+  README.md
+  CHANGELOG.md
+
+tested-with:
+  GHC == 9.4.8
+  GHC == 9.6.6
+  GHC == 9.8.4
+
+source-repository head
+  type:     git
+  location: https://github.com/Autotouch-AI/autotouch-haskell.git
+
+library
+  hs-source-dirs:   src
+  exposed-modules:
+    Autotouch
+    Autotouch.Client
+    Autotouch.Types
+  default-language: Haskell2010
+  ghc-options:
+    -Wall
+    -Wcompat
+    -Widentities
+    -Wincomplete-record-updates
+    -Wincomplete-uni-patterns
+    -Wmissing-home-modules
+    -Wpartial-fields
+    -Wredundant-constraints
+  build-depends:
+    , aeson             >= 2.0  && < 2.3
+    , base              >= 4.16 && < 5
+    , bytestring        >= 0.11 && < 0.13
+    , case-insensitive  >= 1.2  && < 1.3
+    , http-client       >= 0.7  && < 0.8
+    , http-client-tls   >= 0.3  && < 0.4
+    , http-types        >= 0.12 && < 0.13
+    , text              >= 1.2  && < 2.2
+    , vector            >= 0.12 && < 0.14
+
+test-suite autotouch-test
+  type:             exitcode-stdio-1.0
+  hs-source-dirs:   test
+  main-is:          Spec.hs
+  default-language: Haskell2010
+  ghc-options:
+    -Wall
+    -Wcompat
+  build-depends:
+    , aeson       >= 2.0  && < 2.3
+    , autotouch
+    , base        >= 4.16 && < 5
+    , bytestring  >= 0.11 && < 0.13
+    , text        >= 1.2  && < 2.2
